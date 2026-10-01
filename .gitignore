@@ -3,6 +3,7 @@ node_modules
 /node-compile-cache
 /.pnpm-store
 /.svelte-kit
+/.svelte-check
 /.vercel
 /build
 /dist

@@ -10,6 +10,7 @@ import { defineConfig } from "eslint/config";
 export default defineConfig(
   {
     ignores: [
+      ".svelte-check",
       ".svelte-kit",
       ".vercel",
       "build",
