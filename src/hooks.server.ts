@@ -1,4 +1,4 @@
-import type { Handle, HandleFetch } from "@sveltejs/kit";
+import type { Handle, HandleFetch } from "@sveltejs/kit/hooks";
 import cache from "./services/cache";
 
 const headerWhitelist = ["content-type", "access-control-allow-origin"];

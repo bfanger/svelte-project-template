@@ -1,14 +1,6 @@
-/* @svelte/adapter-node start */
-// import { env } from "$env/dynamic/private";
-//
-// const ROBOTS_TXT = env.ROBOTS_TXT;
-/* @svelte/adapter-node end */
-
-/* @svelte/adapter-static start */
-import { ROBOTS_TXT } from "$env/static/private";
+import { ROBOTS_TXT } from "$app/env/private";
 
 export const prerender = true;
-/* @svelte/adapter-static end */
 
 /**
  * Enable or disable indexing of the site.

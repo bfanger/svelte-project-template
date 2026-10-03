@@ -8,16 +8,7 @@
 import { error } from "@sveltejs/kit";
 import buildUrl, { type PathParams, type SearchParams } from "./buildUrl";
 import type { paths } from "./api-types.gen";
-
-/* @svelte/adapter-node start */
-// import { env } from "$env/dynamic/public";
-//
-// const PUBLIC_API_ENDPOINT = env.PUBLIC_API_ENDPOINT;
-/* @svelte/adapter-node end */
-
-/* @svelte/adapter-static start */
-import { PUBLIC_API_ENDPOINT } from "$env/static/public";
-/* @svelte/adapter-static end */
+import { PUBLIC_API_ENDPOINT } from "$app/env/public";
 
 const slowResponseThreshold = 1000;
 const responses = new WeakMap<any, Response>();
