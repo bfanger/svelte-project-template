@@ -19,6 +19,8 @@
   <a
     class="text-sky-700 underline hover:text-sky-600 hover:no-underline"
     href={resolve("/post/[id]", { id: "1" })}
-    data-sveltekit-preload-data="hover">Api Example</a
+    data-sveltekit-preload-data="hover"
   >
+    Api Example
+  </a>
 </div>

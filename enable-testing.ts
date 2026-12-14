@@ -6,15 +6,15 @@ import { fileURLToPath } from "node:url";
 
 const devDependencies = {
   "@faker-js/faker": "^10.6.0",
-  "@playwright/test": "^1.63.0",
-  "@storybook/addon-links": "^10.6.0",
-  "@storybook/svelte": "^10.6.0",
-  "@storybook/sveltekit": "^10.6.0",
+  "@playwright/test": "^1.66.0",
+  "@storybook/addon-links": "^10.6.10",
+  "@storybook/svelte": "^10.6.10",
+  "@storybook/sveltekit": "^10.6.10",
   "@testing-library/svelte": "^5.4.2",
-  "@testing-library/user-event": "^14.6.7",
-  "happy-dom": "^20.14.5",
-  storybook: "^10.6.0",
-  vitest: "^5.0.1",
+  "@testing-library/user-event": "^14.6.15",
+  "happy-dom": "^20.14.6",
+  storybook: "^10.6.10",
+  vitest: "^5.1.2",
 };
 
 const projectDir = path.dirname(fileURLToPath(import.meta.url));
@@ -29,7 +29,7 @@ const scripts = {
   "build:vite": "vite build",
   "build:storybook":
     "storybook build --output-dir build/client/styleguide-storybook",
-  test: 'concurrently -c "#fcc72a","#45ba4b" --kill-others-on-fail "npm:test:*"',
+  test: 'pnpm run "/^test:/"',
   "test:vitest": "vitest run --passWithNoTests",
   "test:playwright": "playwright test",
   "vitest:watch": "vitest watch",
@@ -39,8 +39,7 @@ for (const [task, command] of Object.entries(scripts)) {
   packageJson.scripts[task] = packageJson.scripts[task] ?? command;
 }
 if (packageJson.scripts.dev === "vite dev") {
-  packageJson.scripts.dev =
-    'concurrently -c "#747bff","#d6577d" --kill-others-on-fail "npm:dev:*"';
+  packageJson.scripts.dev = 'pnpm run "/^dev:/"';
 }
 if (packageJson.scripts.build === "vite build") {
   packageJson.scripts.build = "npm run build:vite && npm run build:storybook";
@@ -73,12 +72,12 @@ if (!viteConfig.includes("test: {")) {
     "vite.config.ts",
     viteConfig
       .replace(
-        'import { defineConfig } from "vite";',
-        'import { configDefaults, defineConfig } from "vitest/config";',
+        'import { defineConfig, type Plugin } from "vite";',
+        'import type { Plugin } from "vite";\nimport { configDefaults, defineConfig } from "vitest/config";',
       )
       .replace(
-        "\n});",
-        `
+        ": undefined,\n});",
+        `: undefined,
   test: {
     environment: "happy-dom",
     exclude: [...configDefaults.exclude, "package", "playwright"],

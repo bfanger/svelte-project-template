@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: false
+permissions:
+  varlock:
+    skills: false

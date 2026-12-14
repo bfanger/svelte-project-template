@@ -31,7 +31,7 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
-  css: { devSourcemap: true },
+  dev: { sourcemap: { css: true } },
   server: inDocker
     ? { host: true, watch: { usePolling: true, interval: 1000 } }
     : undefined,
